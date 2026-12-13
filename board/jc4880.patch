@@ -1,0 +1,73 @@
+diff --git a/esp32/components/muse/CMakeLists.txt b/esp32/components/muse/CMakeLists.txt
+index 3666086..4d68b25 100644
+--- a/esp32/components/muse/CMakeLists.txt
++++ b/esp32/components/muse/CMakeLists.txt
+@@ -302,6 +302,8 @@ if(CONFIG_MUSE_ENABLED)
+             "wg1200_card_prompt.c"
+             "wg1200_station_gps.c"
+             "wg1200_weather.c")
++    elseif(CONFIG_MUSE_BOARD_GUITION_JC4880)
++        list(APPEND srcs "boards/board_guition_jc4880.c")
+     elseif(CONFIG_MUSE_BOARD_WAVESHARE_P4_LCD35)
+         list(APPEND srcs "boards/board_waveshare_p4_lcd35.c")
+         if(CONFIG_MUSE_P4_CSI_CAMERA)
+diff --git a/esp32/components/muse/Kconfig b/esp32/components/muse/Kconfig
+index 57d15dd..70214f6 100644
+--- a/esp32/components/muse/Kconfig
++++ b/esp32/components/muse/Kconfig
+@@ -293,6 +293,10 @@ menu "Muse"
+         config MUSE_BOARD_WXM_WG1200
+             bool "WeatherXM WG1200 (ESP32-S3, 480x480 touch LCD, BMP390 + SX1262 LoRa)"
+             depends on IDF_TARGET_ESP32S3
++        config MUSE_BOARD_GUITION_JC4880
++            bool "Guition JC4880P443C-I-W-Y"
++            depends on IDF_TARGET_ESP32P4
++
+         config MUSE_BOARD_WAVESHARE_P4_LCD35
+             bool "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 (ESP32-P4 + C6)"
+             depends on IDF_TARGET_ESP32P4
+@@ -414,6 +418,7 @@ menu "Muse"
+         default "vn_s3_183" if MUSE_BOARD_VN_S3_183
+         default "ai_passport" if MUSE_BOARD_AI_PASSPORT
+         default "wxm_wg1200" if MUSE_BOARD_WXM_WG1200
++        default "guition_jc4880" if MUSE_BOARD_GUITION_JC4880
+         default "waveshare_p4_lcd35" if MUSE_BOARD_WAVESHARE_P4_LCD35
+         default "deotaland_rorolee" if MUSE_BOARD_DEOTALAND_ROROLEE
+         default "viewe_smartring_plus" if MUSE_BOARD_VIEWE_SMARTRING_PLUS
+diff --git a/esp32/components/muse/idf_component.yml b/esp32/components/muse/idf_component.yml
+index 1b8a092..b616e93 100644
+--- a/esp32/components/muse/idf_component.yml
++++ b/esp32/components/muse/idf_component.yml
+@@ -69,7 +69,7 @@ dependencies:
+   espressif/esp_lvgl_adapter:
+     version: "0.6.4"
+     rules:
+-      - if: "$CONFIG{MUSE_BOARD_ID} in [\"dfrobot_unihiker_k10\", \"ostb_echoear_2st\", \"esp_vocat_1_2\", \"waveshare_s3_175c\", \"waveshare_s3_175\", \"waveshare_s3_18\", \"waveshare_s3_216\", \"waveshare_s3_206\", \"waveshare_s3_185b\", \"waveshare_s3_185c\", \"waveshare_s3_143\", \"waveshare_s3_146\", \"lilygo_s3_amoled_175\", \"lilygo_t_embed_cc1101\", \"aipi\", \"atk_dnesp32s3_box\", \"atk_dnesp32s3_box2\", \"m5stack_cardputer_adv\", \"m5stack_atoms3\", \"sensecap_watcher\", \"m5stack_sticks3\", \"crowpanel_advance_43\", \"m5stack_stickc_plus2\", \"m5stack_stopwatch\", \"m5stack_triviapod\", \"seeed_wio_tracker_l2\", \"seeed_xiao_s3_147\", \"fnk0104b\", \"vn_s3_183\", \"ai_passport\", \"waveshare_s3_lcd128\", \"spotpear_esp32_ai_128\", \"esp_mosaico\", \"waveshare_p4_lcd35\", \"deotaland_rorolee\", \"waveshare_s3_lcd19\", \"waveshare_s3_143c\", \"viewe_smartring_plus\", \"waveshare_s3_lcd_35\", \"waveshare_c6_18\", \"opengnd_sku01\"]"
++      - if: "$CONFIG{MUSE_BOARD_ID} in [\"guition_jc4880\", \"dfrobot_unihiker_k10\", \"ostb_echoear_2st\", \"esp_vocat_1_2\", \"waveshare_s3_175c\", \"waveshare_s3_175\", \"waveshare_s3_18\", \"waveshare_s3_216\", \"waveshare_s3_206\", \"waveshare_s3_185b\", \"waveshare_s3_185c\", \"waveshare_s3_143\", \"waveshare_s3_146\", \"lilygo_s3_amoled_175\", \"lilygo_t_embed_cc1101\", \"aipi\", \"atk_dnesp32s3_box\", \"atk_dnesp32s3_box2\", \"m5stack_cardputer_adv\", \"m5stack_atoms3\", \"sensecap_watcher\", \"m5stack_sticks3\", \"crowpanel_advance_43\", \"m5stack_stickc_plus2\", \"m5stack_stopwatch\", \"m5stack_triviapod\", \"seeed_wio_tracker_l2\", \"seeed_xiao_s3_147\", \"fnk0104b\", \"vn_s3_183\", \"ai_passport\", \"waveshare_s3_lcd128\", \"spotpear_esp32_ai_128\", \"esp_mosaico\", \"waveshare_p4_lcd35\", \"deotaland_rorolee\", \"waveshare_s3_lcd19\", \"waveshare_s3_143c\", \"viewe_smartring_plus\", \"waveshare_s3_lcd_35\", \"waveshare_c6_18\", \"opengnd_sku01\"]"
+   espressif/esp_lcd_ili9341:
+     version: "^2.1.0"
+     rules:
+@@ -121,7 +121,7 @@ dependencies:
+   espressif/esp_lcd_touch_gt911:
+     version: "1.2.1"
+     rules:
+-      - if: "$CONFIG{MUSE_BOARD_ID} in [\"seeed_wio_tracker_l2\", \"crowpanel_advance_43\", \"waveshare_s3_lcd7\", \"reterminal_sticky\"]"
++      - if: "$CONFIG{MUSE_BOARD_ID} in [\"guition_jc4880\", \"seeed_wio_tracker_l2\", \"crowpanel_advance_43\", \"waveshare_s3_lcd7\", \"reterminal_sticky\"]"
+   espressif/esp_lcd_co5300:
+     version: "^2.2.0"
+     rules:
+diff --git a/esp32/main/idf_component.yml b/esp32/main/idf_component.yml
+index 276161b..819ce8f 100644
+--- a/esp32/main/idf_component.yml
++++ b/esp32/main/idf_component.yml
+@@ -42,8 +42,8 @@ dependencies:
+   espressif/esp_hosted:
+     version: "~2.12.13"
+     rules:
+-      - if: '$CONFIG{MUSE_BOARD_ID} == "waveshare_p4_lcd35"'
++      - if: '$CONFIG{MUSE_BOARD_ID} in ["waveshare_p4_lcd35", "guition_jc4880"]'
+   espressif/esp_wifi_remote:
+     version: "~1.4.2"
+     rules:
+-      - if: '$CONFIG{MUSE_BOARD_ID} == "waveshare_p4_lcd35"'
++      - if: '$CONFIG{MUSE_BOARD_ID} in ["waveshare_p4_lcd35", "guition_jc4880"]'

@@ -1,0 +1,16 @@
+# Local deployments and recovery material
+/reader.h
+/reader.py
+/install-reader.sh
+/check.py
+.env*
+*.pem
+*.crt
+*.key
+*.token
+*.bin
+*.elf
+*.log
+/build*/
+/out/
+__pycache__/
