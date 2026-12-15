@@ -1,0 +1,49 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home server ページ モック（ページ2/3）</title><style>
+body{margin:0;background:#111;display:flex;justify-content:center;font-family:system-ui,sans-serif}
+.s{width:480px;height:800px;background:#0c1420;color:#f0f5fb;padding:18px;box-sizing:border-box;position:relative}
+.h{display:flex;justify-content:space-between;align-items:baseline}
+.h b{font-size:30px}
+.h span{color:#53e4bb;font-size:15px}
+.sub{color:#9bafc5;font-size:13px;margin-top:4px;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.c{background:#111c33;border-radius:14px;padding:14px}
+.c small{color:#9bafc5;font-size:13px}
+.c b{font-size:30px}
+.bar{height:6px;background:#28374a;border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#5bdfbf}
+.c small.sub2{display:block;margin-top:8px}
+.sec{color:#9bafc5;font-size:13px;letter-spacing:1px;margin:20px 0 6px}
+.row{display:flex;justify-content:space-between;padding:7px 0;font-size:16px}
+.ok{color:#53e4bb}.bad{color:#ff817c}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center}
+.dots .name{color:#9bafc5;font-size:13px;margin-bottom:8px}
+.dots i{display:inline-block;width:12px;height:12px;border-radius:6px;background:#3a4a63;margin:0 6px}
+.dots i.on{background:#f0f5fb}
+.swipe{position:absolute;top:380px;left:0;right:0;text-align:center;color:#64748b;font-size:13px}
+</style></head><body><div class="s">
+<div class="h"><b>Home server</b><span>LIVE</span></div>
+<div class="sub">GMKTEC &nbsp;/&nbsp; 5S UPDATE</div>
+<div class="cards">
+<div class="c"><small>CPU</small><br><b>6%</b><div class="bar"><i style="width:6%"></i></div><small class="sub2">uptime 58d 14h</small></div>
+<div class="c"><small>MEMORY</small><br><b>40%</b><div class="bar"><i style="width:40%;background:#94adff"></i></div><small class="sub2">3.2 / 8.1 GB</small></div>
+<div class="c"><small>DISK /</small><br><b>45%</b><div class="bar"><i style="width:45%;background:#e2acff"></i></div><small class="sub2">106 / 248 GB</small></div>
+<div class="c"><small>TEMP</small><br><b>59℃</b><div class="bar"><i style="width:59%;background:#ffcf72"></i></div><small class="sub2">59 C warn 75 / crit 85</small></div>
+</div>
+<div class="sec">SERVICES</div>
+<div class="row"><span>mosquitto</span><span class="ok">OK</span></div>
+<div class="row"><span>mqtt:1883</span><span class="ok">OK</span></div>
+<div class="row"><span>mqtt:8883</span><span class="ok">OK</span></div>
+<div class="row"><span>router</span><span class="ok">OK</span></div>
+<div class="sec">NETWORK</div>
+<div class="row"><span>GMKtec</span><span>LAN 18 / 15 kbps</span></div>
+<div class="row"><span>Docker</span><span>5 / 5 running</span></div>
+<div class="row"><span>Router 192.168.2.1</span><span>ELECOM WRC-BE94XSD-B</span></div>
+<div class="row"><span>OpenWrt 192.168.2.2</span><span>ASUS TUF-AX6000</span></div>
+<div class="sec">UBUNTU</div>
+<div class="row"><span><span style="color:#ffbd68">!</span> reboot required (kernel/libc)</span><span style="color:#ffbd68">WARN</span></div>
+<div class="row"><span><span style="color:#ffbd68">!</span> 68 updates, 12 security</span><span style="color:#ffbd68">WARN</span></div>
+<div class="row"><span><span style="color:#53e4bb">!</span> 31 ESM security updates (ESM off)</span><span style="color:#53e4bb">INFO</span></div>
+<div class="swipe">← スワイプで AI Usage へ / → で Page 3 へ</div>
+<div class="dots"><div class="name">Home server</div><i></i><i class="on"></i><i></i></div>
+</div></body></html>
